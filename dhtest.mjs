@@ -1,4 +1,14 @@
 #!/usr/bin/env node
+/**
+ * dhtest - Test Deephaven server connectivity
+ *
+ * Usage:
+ *   node dhtest.mjs <serverUrl>         Check if server is responding
+ *   node dhtest.mjs -d <serverUrl>      Download and show preview
+ *   node dhtest.mjs -d <serverUrl> -o <file>  Download and save to file
+ *
+ * Run with --help for full options and documentation.
+ */
 import http from 'http';
 import https from 'https';
 import { writeFile } from 'fs/promises';
@@ -91,12 +101,12 @@ async function main() {
 function printHelp() {
   console.log(
     `
-Usage: node dhtest.mjs [options] <url>
+Usage: node dhtest.mjs [options] <serverUrl>
 
 Check if a Deephaven server is responding correctly or download content from a URL.
 
 Arguments:
-  url          The URL to check or download from
+  serverUrl    The server URL to check or download from
 
 Options:
   -h, --help       Show this help message
@@ -104,9 +114,14 @@ Options:
   -o, --output     Save downloaded content to file (use with -d)
 
 Examples:
+  # Check server status
   node dhtest.mjs https://example.com:8000/
   node dhtest.mjs https://server.example.com:8123/
+  
+  # Download and show preview
   node dhtest.mjs -d https://example.com:8000/
+  
+  # Download and save to file
   node dhtest.mjs -d https://example.com:8000/ -o irisapi.js
   node dhtest.mjs --download https://server.example.com:8123/ --output output.js
 
